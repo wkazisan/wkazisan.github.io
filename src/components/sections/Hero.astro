@@ -1,0 +1,58 @@
+---
+const items = [
+  { html: '<h1>Hi, my name is</h1>' },
+  { html: '<h2 class="big-heading">Waiz Kuruni Ahmed Zisan.</h2>' },
+  { html: '<h3>I automate and maintain industrial systems.</h3>' },
+  {
+    html: '<a class="email-link big-btn" href="/resume.pdf" target="_blank" rel="noreferrer">Check out my resume!</a>',
+  },
+];
+---
+
+<section class="hero">
+  <div class="hero-text">
+    {
+      items.map((item, i) => (
+        <div class="fadeup-item" style={`--d:${1000 + (i + 1) * 100}ms`} set:html={item.html} />
+      ))
+    }
+  </div>
+  <div class="hero-image">
+    <picture>
+      <source srcset="/images/plc-hero-static.webp" media="(prefers-reduced-motion: reduce)" />
+      <img
+        src="/images/plc-hero-animated.webp"
+        alt="Waiz Kuruni Ahmed Zisan working on a PLC control panel with laptop, robotic arm and conveyor"
+        loading="eager"
+        width="540"
+        height="268"
+      />
+    </picture>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex; justify-content: center; align-items: center;
+    flex-direction: row; justify-content: space-between; gap: 40px;
+    min-height: auto; padding: 160px 0 60px;
+  }
+  .hero-text { flex: 1 1 auto; min-width: 0; }
+  .hero-image { flex: 0 1 500px; width: 100%; max-width: 500px; }
+  .hero-image img { display: block; width: 100%; height: auto; }
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; align-items: flex-start; padding-top: 130px; }
+    .hero-image { display: none; }
+  }
+  .hero :global(h1) {
+    margin: 0 0 30px 4px; color: var(--green); font-family: var(--font-mono);
+    font-size: clamp(var(--fz-sm), 5vw, var(--fz-md)); font-weight: 400;
+  }
+  @media (max-width: 480px) { .hero :global(h1) { margin: 0 0 20px 2px; } }
+  .hero :global(h3) {
+    margin-top: 10px; color: var(--slate); line-height: 1.1;
+    font-size: clamp(24px, 4vw, 40px);
+  }
+  .hero :global(p) { margin: 20px 0 0; max-width: 540px; }
+  .hero :global(.email-link) { margin-top: 50px; }
+</style>

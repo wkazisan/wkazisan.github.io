@@ -1,0 +1,248 @@
+---
+import { navLinks } from '../config';
+import Icon from './Icon.astro';
+
+interface Props {
+  isHome: boolean;
+}
+const { isHome } = Astro.props;
+const fade = isHome ? 'fade-item' : '';
+const fadeDown = isHome ? 'fadedown-item' : '';
+---
+
+<header id="site-header">
+  <nav class="styled-nav">
+    <div class:list={['logo', fade]} tabindex="-1">
+      <a href="/" aria-label="home">
+        <div class="hex-container"><Icon name="Hex" /></div>
+        <div class="logo-container"><Icon name="Logo" /></div>
+      </a>
+    </div>
+
+    <div class="styled-links">
+      <ol>
+        {
+          navLinks.map(({ url, name }, i) => (
+            <li class={fadeDown} style={isHome ? `--d:${i * 100}ms` : undefined}>
+              <a href={url}>{name}</a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class={fadeDown} style={isHome ? `--d:${navLinks.length * 100}ms` : undefined}>
+        <a class="resume-button small-btn" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+
+    <div class:list={['styled-menu', fade]}>
+      <div id="menu-wrapper">
+        <button id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span class="ham-box"><span class="ham-box-inner"></span></span>
+        </button>
+        <aside id="sidebar" aria-hidden="true" tabindex="-1">
+          <nav id="sidebar-nav">
+            <ol>
+              {
+                navLinks.map(({ url, name }) => (
+                  <li>
+                    <a href={url} class="sidebar-link">{name}</a>
+                  </li>
+                ))
+              }
+            </ol>
+            <a href="/resume.pdf" class="resume-link big-btn">Resume</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    position: fixed; top: 0; z-index: 11; padding: 0px 50px; width: 100%;
+    height: var(--nav-height); background-color: rgba(10, 25, 47, 0.85);
+    filter: none !important; pointer-events: auto !important; user-select: auto !important;
+    backdrop-filter: blur(10px); transition: var(--transition);
+  }
+  @media (max-width: 1080px) { header { padding: 0 40px; } }
+  @media (max-width: 768px) { header { padding: 0 25px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    header.scroll-up {
+      height: var(--nav-scroll-height); transform: translateY(0px);
+      background-color: rgba(10, 25, 47, 0.85);
+      box-shadow: 0 10px 30px -10px var(--navy-shadow);
+    }
+    header.scroll-down {
+      height: var(--nav-scroll-height);
+      transform: translateY(calc(var(--nav-scroll-height) * -1));
+      box-shadow: 0 10px 30px -10px var(--navy-shadow);
+    }
+  }
+
+  .styled-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; width: 100%; color: var(--lightest-slate);
+    font-family: var(--font-mono); counter-reset: item 0; z-index: 12;
+  }
+  .logo { display: flex; justify-content: center; align-items: center; }
+  .logo a { color: var(--green); width: 42px; height: 42px; position: relative; z-index: 1; }
+  .logo .hex-container { position: absolute; top: 0; left: 0; z-index: -1; }
+  .logo .logo-container { position: relative; z-index: 1; }
+  .logo .logo-container :global(svg) { fill: none; user-select: none; }
+  .logo .logo-container :global(polygon) { fill: var(--navy); }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo .hex-container, .logo .logo-container :global(svg) { transition: var(--transition); }
+  }
+  .logo a:hover, .logo a:focus { outline: 0; transform: translate(-4px, -4px); }
+  .logo a:hover .hex-container, .logo a:focus .hex-container { transform: translate(4px, 3px); }
+
+  .styled-links { display: flex; align-items: center; }
+  @media (max-width: 1080px) { .styled-links { display: none; } }
+  .styled-links ol {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0; margin: 0; list-style: none;
+  }
+  .styled-links li { margin: 0 5px; position: relative; counter-increment: item 1; font-size: var(--fz-xs); }
+  .styled-links li a { padding: 10px; }
+  .styled-links li a:before {
+    content: '0' counter(item) '.'; margin-right: 5px; color: var(--green);
+    font-size: var(--fz-xxs); text-align: right;
+  }
+  .resume-button { margin-left: 15px; font-size: var(--fz-xs); }
+
+  /* --- mobile menu (menu.js) --- */
+  .styled-menu { display: none; }
+  @media (max-width: 1080px) { .styled-menu { display: block; } }
+
+  #hamburger { display: none; }
+  @media (max-width: 1080px) {
+    #hamburger {
+      display: flex; justify-content: center; align-items: center;
+      position: relative; z-index: 10; margin-right: -15px; padding: 15px;
+      border: 0; background-color: transparent; color: inherit; text-transform: none;
+      transition-timing-function: linear; transition-duration: 0.15s;
+      transition-property: opacity, filter;
+    }
+  }
+  .ham-box { display: inline-block; position: relative; width: var(--hamburger-width); height: 24px; }
+  .ham-box-inner {
+    position: absolute; top: 50%; right: 0; width: var(--hamburger-width); height: 2px;
+    border-radius: var(--border-radius); background-color: var(--green);
+    transition-duration: 0.22s; transition-property: transform; transition-delay: 0s;
+    transform: rotate(0deg); transition-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  .ham-box-inner:before, .ham-box-inner:after {
+    content: ''; display: block; position: absolute; left: auto; right: 0;
+    width: var(--hamburger-width); height: 2px; border-radius: 4px;
+    background-color: var(--green); transition-timing-function: ease;
+    transition-duration: 0.15s; transition-property: transform;
+  }
+  .ham-box-inner:before { width: 120%; top: -10px; opacity: 1; transition: var(--ham-before); }
+  .ham-box-inner:after { width: 80%; bottom: -10px; transform: rotate(0); transition: var(--ham-after); }
+  #hamburger.menu-open .ham-box-inner {
+    transition-delay: 0.12s; transform: rotate(225deg);
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  #hamburger.menu-open .ham-box-inner:before { width: 100%; top: 0; opacity: 0; transition: var(--ham-before-active); }
+  #hamburger.menu-open .ham-box-inner:after { width: 100%; bottom: 0; transform: rotate(-90deg); transition: var(--ham-after-active); }
+
+  #sidebar { display: none; }
+  @media (max-width: 1080px) {
+    #sidebar {
+      display: flex; justify-content: center; align-items: center;
+      position: fixed; top: 0; bottom: 0; right: 0; padding: 50px 10px;
+      width: min(75vw, 400px); height: 100vh; outline: 0;
+      background-color: var(--light-navy);
+      box-shadow: -10px 0px 30px -15px var(--navy-shadow); z-index: 9;
+      transform: translateX(100vw); visibility: hidden; transition: var(--transition);
+    }
+    #sidebar.menu-open { transform: translateX(0); visibility: visible; }
+  }
+  #sidebar nav {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; flex-direction: column; color: var(--lightest-slate);
+    font-family: var(--font-mono); text-align: center;
+  }
+  #sidebar ol { padding: 0; margin: 0; list-style: none; width: 100%; counter-reset: item 0; }
+  #sidebar li {
+    position: relative; margin: 0 auto 20px; counter-increment: item 1;
+    font-size: clamp(var(--fz-sm), 4vw, var(--fz-lg));
+  }
+  @media (max-width: 600px) { #sidebar li { margin: 0 auto 10px; } }
+  #sidebar li:before {
+    content: '0' counter(item) '.'; display: block; margin-bottom: 5px;
+    color: var(--green); font-size: var(--fz-sm);
+  }
+  #sidebar ol a {
+    display: inline-block; text-decoration: none; text-decoration-skip-ink: auto;
+    color: inherit; position: relative; transition: var(--transition);
+    width: 100%; padding: 3px 20px 20px;
+  }
+  #sidebar ol a:hover, #sidebar ol a:focus-visible { color: var(--green); outline: 0; }
+  #sidebar .resume-link { padding: 18px 50px; margin: 10% auto 0; width: max-content; }
+</style>
+
+<script>
+  // Header hide/show on scroll (useScrollDirection equivalent)
+  const header = document.getElementById('site-header');
+  let lastY = window.scrollY;
+  const onScroll = (): void => {
+    const y = window.scrollY;
+    if (!header) return;
+    if (y < 50) {
+      header.classList.remove('scroll-up', 'scroll-down');
+    } else if (y > lastY) {
+      header.classList.add('scroll-down');
+      header.classList.remove('scroll-up');
+    } else {
+      header.classList.add('scroll-up');
+      header.classList.remove('scroll-down');
+    }
+    lastY = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const sidebar = document.getElementById('sidebar');
+  const wrapper = document.getElementById('menu-wrapper');
+  let menuOpen = false;
+
+  const setMenu = (open: boolean): void => {
+    menuOpen = open;
+    hamburger?.classList.toggle('menu-open', open);
+    hamburger?.setAttribute('aria-expanded', String(open));
+    sidebar?.classList.toggle('menu-open', open);
+    sidebar?.setAttribute('aria-hidden', String(!open));
+    sidebar?.setAttribute('tabindex', open ? '1' : '-1');
+    document.body.classList.toggle('blur', open);
+  };
+
+  hamburger?.addEventListener('click', () => setMenu(!menuOpen));
+  document.querySelectorAll('.sidebar-link').forEach((a) =>
+    a.addEventListener('click', () => setMenu(false)),
+  );
+  document.addEventListener('click', (e) => {
+    if (menuOpen && wrapper && !wrapper.contains(e.target as Node)) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || e.key === 'Esc') setMenu(false);
+    if (e.key === 'Tab' && menuOpen && sidebar && hamburger) {
+      const focusables = [hamburger, ...Array.from(sidebar.querySelectorAll<HTMLElement>('a'))];
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) setMenu(false);
+  });
+</script>

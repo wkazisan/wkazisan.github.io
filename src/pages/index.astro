@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Jobs from '../components/sections/Jobs.astro';
+import Featured from '../components/sections/Featured.astro';
+import Projects from '../components/sections/Projects.astro';
+import Contact from '../components/sections/Contact.astro';
+---
+
+<Layout>
+  <main class="fillHeight home-main">
+    <Hero />
+    <About />
+    <Jobs />
+    <Featured />
+    <Projects />
+    <Contact />
+  </main>
+</Layout>
+
+<style>
+  .home-main {
+    counter-reset: section;
+  }
+</style>

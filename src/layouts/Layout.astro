@@ -1,0 +1,151 @@
+---
+import { site } from '../config';
+import Nav from '../components/Nav.astro';
+import Side from '../components/Side.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description, image } = Astro.props;
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+
+const seo = {
+  title: title ? `${title} | ${site.title}` : site.title,
+  description: description ?? site.description,
+  image: `${site.url}${image ?? site.image}`,
+  url: `${site.url}${pathname}`,
+};
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Waiz Kuruni Ahmed Zisan',
+  jobTitle: 'Diploma Electrical Engineer',
+  url: 'https://wkazisan.pro.bd',
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Mymensingh Polytechnic Institute' },
+    { '@type': 'CollegeOrUniversity', name: 'Uttara University' },
+  ],
+  knowsAbout: ['PLC', 'VFD', 'HMI', 'control panel design', 'motor control'],
+  sameAs: [
+    'https://www.linkedin.com/in/wkazisan',
+    'https://github.com/wkazisan',
+    'https://www.facebook.com/feo.y.hermoso',
+    'https://wattwise.asf.sale',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={seo.url} />
+    <meta name="image" content={seo.image} />
+
+    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:image" content={seo.image} />
+    <meta property="og:url" content={seo.url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.title} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content={site.twitterUsername} />
+    <meta name="twitter:title" content={title ?? site.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={seo.image} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
+    <meta name="google-site-verification" content="eZGnAX0HH_e1SBgTWUt6yozZ4EjalAuSntQEHbWjRaA" />
+
+    <link rel="icon" href="/favicons/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-icon-180x180.png" />
+    <meta name="theme-color" content="#0a192f" />
+
+    <!-- Google Analytics (same property as the Gatsby site) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TSPSZ7VZ6Z"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-TSPSZ7VZ6Z');
+    </script>
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <a class="skip-to-content" href="#content">Skip to Content</a>
+      <div class="styled-content">
+        <Nav isHome={isHome} />
+        <Side isHome={isHome} />
+        <div id="content">
+          <slot />
+          <Footer />
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .styled-content {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+    </style>
+
+    <script>
+      // External links open in a new tab (layout.js equivalent)
+      document.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+        if (link.host && link.host !== window.location.host) {
+          link.setAttribute('rel', 'noopener noreferrer');
+          link.setAttribute('target', '_blank');
+        }
+      });
+
+      // Hash scroll on load (layout.js equivalent)
+      if (window.location.hash) {
+        const el = document.getElementById(window.location.hash.substring(1));
+        if (el) {
+          el.scrollIntoView();
+          (el as HTMLElement).focus?.();
+        }
+      }
+
+      // ScrollReveal equivalent: fade-up on view, 200ms base delay, once
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.25 },
+        );
+        revealEls.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

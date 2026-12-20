@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { kebabCase } from '../config';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Layout title="Archive">
+  <main>
+    <header class="reveal">
+      <h1 class="big-heading">Archive</h1>
+      <p class="subtitle">A big list of things I’ve worked on</p>
+    </header>
+
+    <div class="table-container reveal" style="--reveal-delay:200ms">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Title</th>
+            <th class="hide-on-mobile">Made at</th>
+            <th class="hide-on-mobile">Built with</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            projects.map(({ data }, i) => (
+              <tr class="reveal" style={`--reveal-delay:${200 + i * 10}ms`}>
+                <td class="overline year">{data.date.getFullYear()}</td>
+                <td class="title">
+                  <a href={`/projects/${kebabCase(data.title)}/`}>{data.title}</a>
+                </td>
+                <td class="company hide-on-mobile">
+                  {data.company ? <span>{data.company}</span> : <span>—</span>}
+                </td>
+                <td class="tech hide-on-mobile">
+                  {data.tech.length > 0 &&
+                    data.tech.map((item, j) => (
+                      <span>
+                        {item}
+                        {j !== data.tech.length - 1 && <span class="separator">&middot;</span>}
+                      </span>
+                    ))}
+                </td>
+                <td class="links">
+                  <div>
+                    {data.external && (
+                      <a href={data.external} aria-label="External Link">
+                        <Icon name="External" />
+                      </a>
+                    )}
+                    {data.github && (
+                      <a href={data.github} aria-label="GitHub Link">
+                        <Icon name="GitHub" />
+                      </a>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .table-container { margin: 100px -20px; }
+  @media (max-width: 768px) { .table-container { margin: 50px -10px; } }
+  table { width: 100%; border-collapse: collapse; }
+  @media (max-width: 768px) { .hide-on-mobile { display: none; } }
+  tbody tr:hover, tbody tr:focus { background-color: var(--light-navy); }
+  th, td { padding: 10px; text-align: left; }
+  th:first-child, td:first-child { padding-left: 20px; }
+  @media (max-width: 768px) { th:first-child, td:first-child { padding-left: 10px; } }
+  th:last-child, td:last-child { padding-right: 20px; }
+  @media (max-width: 768px) { th:last-child, td:last-child { padding-right: 10px; } }
+  td :global(svg) { width: 20px; height: 20px; }
+  tr { cursor: default; }
+  tr td:first-child {
+    border-top-left-radius: var(--border-radius);
+    border-bottom-left-radius: var(--border-radius);
+  }
+  tr td:last-child {
+    border-top-right-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+  }
+  td.year { padding-right: 20px; }
+  @media (max-width: 768px) { td.year { padding-right: 10px; font-size: var(--fz-sm); } }
+  td.title {
+    padding-top: 15px; padding-right: 20px; color: var(--lightest-slate);
+    font-size: var(--fz-xl); font-weight: 600; line-height: 1.25;
+  }
+  td.company { font-size: var(--fz-lg); white-space: nowrap; }
+  td.tech { font-size: var(--fz-xxs); font-family: var(--font-mono); line-height: 1.5; }
+  td.tech .separator { margin: 0 5px; }
+  td.tech span { display: inline-block; }
+  td.links { min-width: 100px; }
+  td.links div { display: flex; align-items: center; }
+  td.links div a {
+    display: flex; justify-content: center; align-items: center; flex-shrink: 0;
+  }
+  td.links div a + a { margin-left: 10px; }
+</style>

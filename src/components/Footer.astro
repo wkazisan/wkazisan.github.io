@@ -1,0 +1,58 @@
+---
+import { socialMedia } from '../config';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="social-links">
+    <ul>
+      {
+        socialMedia.map(({ name, url }) => (
+          <li>
+            <a href={url} aria-label={name}>
+              <Icon name={name} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="credit" tabindex="-1">
+    <div>&copy; {year} WKA Zisan. All Rights Reserved.</div>
+    <div style="margin-top: 5px">
+      Designed by{' '}
+      <a href="https://github.com/bchiang7/v4" style="padding: 0 3px">Brittany Chiang</a>{' '}
+      under license
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex; justify-content: center; align-items: center;
+    flex-direction: column; height: auto; min-height: 70px;
+    padding: 15px; text-align: center;
+  }
+  .social-links { display: none; }
+  @media (max-width: 768px) {
+    .social-links {
+      display: block; width: 100%; max-width: 270px;
+      margin: 0 auto 10px; color: var(--light-slate);
+    }
+  }
+  .social-links ul {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0; margin: 0; list-style: none;
+  }
+  .social-links a { padding: 10px; }
+  .social-links a :global(svg) { width: 20px; height: 20px; }
+
+  .credit {
+    color: var(--light-slate); font-family: var(--font-mono);
+    font-size: var(--fz-xxs); line-height: 1;
+  }
+  .credit a { padding: 10px; }
+</style>

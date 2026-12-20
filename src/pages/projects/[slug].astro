@@ -1,0 +1,147 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { kebabCase } from '../../config';
+
+type ProjectEntry = CollectionEntry<'featured'> | CollectionEntry<'projects'>;
+
+export async function getStaticPaths() {
+  const featured = await getCollection('featured');
+  const projects = await getCollection('projects');
+  return [...featured, ...projects].map((entry) => ({
+    params: { slug: kebabCase(entry.data.title) },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: ProjectEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, tech, github, external } = entry.data;
+const cover = 'cover' in entry.data ? entry.data.cover : undefined;
+const dateLabel = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Layout title={title} description={title}>
+  <main class="project-container">
+    <span class="breadcrumb">
+      <span class="arrow">&larr;</span>
+      <a href="/#projects">All projects</a>
+      <span>&nbsp;/&nbsp;</span>
+      <a href="/archive/">Archive</a>
+    </span>
+
+    <header class="project-header">
+      <p class="overline">Project</p>
+      <h1 class="medium-heading">{title}</h1>
+      <p class="subtitle">
+        <time>{dateLabel}</time>
+      </p>
+      {
+        tech.length > 0 && (
+          <ul class="tech-list">
+            {tech.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="project-links">
+        {
+          github && (
+            <a href={github} aria-label="GitHub Link" target="_blank" rel="noreferrer">
+              <Icon name="GitHub" />
+            </a>
+          )
+        }
+        {
+          external && (
+            <a
+              href={external}
+              aria-label="External Link"
+              class="external"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon name="External" />
+            </a>
+          )
+        }
+        {
+          !github && !external && (
+            <a
+              href="https://www.linkedin.com/in/wkazisan"
+              aria-label="LinkedIn Profile"
+              class="cta small-btn"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on LinkedIn
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      cover && (
+        <div class="cover">
+          <Image src={cover} alt={title} class="img" width={1000} format="webp" />
+        </div>
+      )
+    }
+
+    <div class="project-content">
+      <Content />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .project-container { max-width: 1000px; }
+  .project-header { margin-bottom: 50px; }
+  .project-content { margin-bottom: 100px; }
+  .project-content :global(h1), .project-content :global(h2),
+  .project-content :global(h3), .project-content :global(h4),
+  .project-content :global(h5), .project-content :global(h6) { margin: 2em 0 1em; }
+  .project-content :global(p) { margin: 1em 0; line-height: 1.5; color: var(--light-slate); }
+  .project-content :global(a) { color: var(--green); }
+  .project-content :global(ul) {
+    padding: 0; margin: 0; list-style: none; font-size: var(--fz-lg);
+  }
+  .project-content :global(ul li) { position: relative; padding-left: 30px; margin-bottom: 10px; }
+  .project-content :global(ul li:before) {
+    content: '▹'; position: absolute; left: 0; color: var(--green);
+  }
+  .project-content :global(strong) { color: var(--white); font-weight: normal; }
+
+  .tech-list {
+    display: flex; flex-wrap: wrap; margin: 25px 0 10px; padding: 0; list-style: none;
+  }
+  .tech-list li {
+    margin: 0 20px 5px 0; color: var(--light-slate);
+    font-family: var(--font-mono); font-size: var(--fz-xs); white-space: nowrap;
+  }
+  .project-links {
+    display: flex; align-items: center; margin-top: 10px; color: var(--lightest-slate);
+  }
+  .project-links a {
+    display: flex; justify-content: center; align-items: center; padding: 10px;
+  }
+  .project-links a.external :global(svg) { width: 22px; height: 22px; margin-top: -4px; }
+  .project-links a :global(svg) { width: 20px; height: 20px; }
+  .project-links .cta { margin: 10px; }
+
+  .cover { margin-bottom: 50px; }
+  .cover :global(.img) { border-radius: var(--border-radius); display: block; height: auto; }
+</style>
