@@ -2,7 +2,7 @@
   "author": "WKA Zisan",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2"
+    "astro": "^5.16.0"
   },
   "description": "WKA Zisan Personal Website \u2014 Astro + TypeScript",
   "devDependencies": {
@@ -12,7 +12,7 @@
   "license": "MIT",
   "name": "wkazisan-site-astro",
   "scripts": {
-    "build": "astro build",
+    "build": "bash scripts/prepare-assets.sh && astro build && cp -r dist/. public/",
     "check": "astro check",
     "dev": "astro dev",
     "preview": "astro preview"
