@@ -13,7 +13,7 @@ const items = [
   <div class="hero-text">
     {
       items.map((item, i) => (
-        <div class="fadeup-item" style={`--d:${1000 + (i + 1) * 100}ms`} set:html={item.html} />
+        <div class="fadeup-item" style={`--d:${i * 70}ms`} set:html={item.html} />
       ))
     }
   </div>
@@ -24,6 +24,8 @@ const items = [
         src="/images/plc-hero-animated.webp"
         alt="Waiz Kuruni Ahmed Zisan working on a PLC control panel with laptop, robotic arm and conveyor"
         loading="eager"
+        fetchpriority="low"
+        decoding="async"
         width="540"
         height="268"
       />

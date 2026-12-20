@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { kebabCase } from '../../config';
 import Icon from '../Icon.astro';
 
+const FEATURED_LIMIT = 3;
 const featured = (await getCollection('featured')).sort(
   (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
 );
@@ -21,7 +22,11 @@ const rendered = await Promise.all(
         const { external, title, tech, github, cover, cta } = project.data;
         const slug = `/projects/${kebabCase(title)}/`;
         return (
-          <li class="project reveal" style={`--reveal-delay:${200 + i * 100}ms`}>
+          <li
+            class:list={['project', 'reveal', { 'extra-featured': i >= FEATURED_LIMIT }]}
+            style={`--reveal-delay:${200 + i * 100}ms`}
+            hidden={i >= FEATURED_LIMIT}
+          >
             <div class="project-content">
               <div>
                 <p class="project-overline">Featured Project</p>
@@ -70,10 +75,15 @@ const rendered = await Promise.all(
       })
     }
   </ul>
+
+  {rendered.length > FEATURED_LIMIT && (
+    <button class="more-button btn" id="featured-more-button">Show More</button>
+  )}
 </section>
 
 <style>
   .projects-grid { list-style: none; padding: 0; margin: 0; }
+  .more-button { display: block; margin: 20px auto 0; }
   .projects-grid a { position: relative; z-index: 1; }
 
   .project {
@@ -216,3 +226,20 @@ const rendered = await Promise.all(
     }
   }
 </style>
+
+<script>
+  const featuredButton = document.getElementById('featured-more-button');
+  const featuredExtras = document.querySelectorAll<HTMLElement>('.extra-featured');
+  let showMoreFeatured = false;
+  featuredButton?.addEventListener('click', () => {
+    showMoreFeatured = !showMoreFeatured;
+    featuredExtras.forEach((el, i) => {
+      el.hidden = !showMoreFeatured;
+      if (showMoreFeatured) {
+        el.classList.add('visible');
+        el.style.transitionDelay = `${i * 100}ms`;
+      }
+    });
+    featuredButton.textContent = showMoreFeatured ? 'Show Less' : 'Show More';
+  });
+</script>
