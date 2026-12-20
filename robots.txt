@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://wkazisan.pro.bd/sitemap/sitemap-index.xml
-Host: https://wkazisan.pro.bd
+
+Sitemap: https://wkazisan.pro.bd/sitemap-index.xml

@@ -1,5 +1,0 @@
-{
-    "componentChunkName": "component---src-pages-pensieve-index-js",
-    "path": "/pensieve/",
-    "result": {"data":{"allMarkdownRemark":{"edges":[{"node":{"frontmatter":{"title":"Hello World","description":"This is a placeholder post to keep the blog system active.","slug":"/pensieve/hello-world","date":"2026-08-06","tags":["Automation","Electrical"],"draft":null},"html":"<p>This is a dummy post. I will add my technical articles and poems here in the future.</p>"}}]}},"pageContext":{}},
-    "staticQueryHashes": ["1994492073","2009693873","2031412112","3825832676"]}
