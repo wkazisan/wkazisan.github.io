@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
-import { kebabCase } from '../../config';
+import { projectSlug } from '../../config';
 
 type ProjectEntry = CollectionEntry<'featured'> | CollectionEntry<'projects'>;
 
@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const featured = await getCollection('featured');
   const projects = await getCollection('projects');
   return [...featured, ...projects].map((entry) => ({
-    params: { slug: kebabCase(entry.data.title) },
+    params: { slug: projectSlug(entry.data) },
     props: { entry },
   }));
 }
@@ -22,8 +22,64 @@ interface Props {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, date, tech, github, external } = entry.data;
+const { title, date, tech, github, external, summary, description } = entry.data;
 const cover = 'cover' in entry.data ? entry.data.cover : undefined;
+const slug = projectSlug(entry.data);
+const pageUrl = `https://wkazisan.pro.bd/projects/${slug}/`;
+const seoTitle =
+  slug === 'wattwise'
+    ? 'WattWise — Bangladesh Electrical Calculator, 22 Free Calculators'
+    : `${title} — PLC & Automation Project`;
+const seoDescription =
+  description ||
+  summary ||
+  `${title} by Waiz Kuruni Ahmed Zisan, Diploma Electrical Engineer from Bangladesh — PLC, VFD, HMI and industrial automation project details.`;
+const coverAlt = `${title} — project by Waiz Kuruni Ahmed Zisan, Diploma Electrical Engineer`;
+
+const allEntries = [
+  ...(await getCollection('featured')),
+  ...(await getCollection('projects')),
+];
+const related = allEntries
+  .filter((e) => projectSlug(e.data) !== slug)
+  .map((e) => ({
+    entry: e,
+    shared: e.data.tech.filter((x) =>
+      tech.some((y) => y.toLowerCase().includes(x.toLowerCase().split(' ')[0])),
+    ).length,
+  }))
+  .sort((a, b) => b.shared - a.shared)
+  .slice(0, 3)
+  .map(({ entry: e }) => e);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wkazisan.pro.bd/' },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://wkazisan.pro.bd/#projects' },
+      { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: title,
+    headline: title,
+    description: seoDescription,
+    url: pageUrl,
+    datePublished: date.toISOString(),
+    keywords: [...tech, 'PLC', 'industrial automation', 'Diploma Electrical Engineer', 'Bangladesh'].join(', '),
+    ...(cover ? { image: `https://wkazisan.pro.bd${cover.src}` } : {}),
+    author: {
+      '@type': 'Person',
+      name: 'Waiz Kuruni Ahmed Zisan',
+      jobTitle: 'Diploma Electrical Engineer',
+      url: 'https://wkazisan.pro.bd',
+    },
+  },
+];
 const dateLabel = date.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
@@ -32,7 +88,14 @@ const dateLabel = date.toLocaleDateString('en-US', {
 });
 ---
 
-<Layout title={title} description={title}>
+<Layout
+  title={seoTitle}
+  description={seoDescription}
+  image={cover?.src}
+  imageAlt={coverAlt}
+  ogType="article"
+  jsonLd={jsonLd}
+>
   <main class="project-container">
     <span class="breadcrumb">
       <span class="arrow">&larr;</span>
@@ -96,13 +159,29 @@ const dateLabel = date.toLocaleDateString('en-US', {
     {
       cover && (
         <div class="cover">
-          <Image src={cover} alt={title} class="img" width={1000} format="webp" />
+          <Image src={cover} alt={coverAlt} class="img" width={1000} format="webp" />
         </div>
       )
     }
 
     <div class="project-content">
       <Content />
+
+      <h2>More Projects</h2>
+      <p>
+        More PLC and industrial automation work by Waiz Kuruni Ahmed Zisan,
+        Diploma Electrical Engineer from Bangladesh:
+      </p>
+      <ul>
+        {
+          related.map((e) => (
+            <li>
+              <a href={`/projects/${projectSlug(e.data)}/`}>{e.data.title}</a>
+            </li>
+          ))
+        }
+        <li><a href="/">Back to home — portfolio of Waiz Kuruni Ahmed Zisan</a></li>
+      </ul>
     </div>
   </main>
 </Layout>

@@ -9,14 +9,17 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, imageAlt, ogType, jsonLd } = Astro.props;
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
 
 const seo = {
-  title: title ? `${title} | ${site.title}` : site.title,
+  title: title ? `${title} | Waiz Kuruni Ahmed Zisan` : site.title,
   description: description ?? site.description,
   image: `${site.url}${image ?? site.image}`,
   url: `${site.url}${pathname}`,
@@ -26,13 +29,33 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Waiz Kuruni Ahmed Zisan',
+  alternateName: 'Zisan',
   jobTitle: 'Diploma Electrical Engineer',
+  description:
+    'Diploma Electrical Engineer from Bangladesh — Diploma in Electrical Technology, Mymensingh Polytechnic Institute; BSc EEE ongoing at Uttara University. PLC programmer specialising in industrial automation, VFD, HMI, motor control and control panel design.',
   url: 'https://wkazisan.pro.bd',
+  email: 'wkazisan@gmail.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Mymensingh', addressCountry: 'BD' },
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Mymensingh Polytechnic Institute' },
     { '@type': 'CollegeOrUniversity', name: 'Uttara University' },
   ],
-  knowsAbout: ['PLC', 'VFD', 'HMI', 'control panel design', 'motor control'],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Diploma',
+    name: 'Diploma in Electrical Technology',
+    recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Mymensingh Polytechnic Institute' },
+  },
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Sub Assistant Engineer (Electrical) / Industrial Automation Engineer',
+    occupationLocation: { '@type': 'Country', name: 'Bangladesh' },
+    skills: 'Siemens S7-1200 PLC, TIA Portal, Delta PLC, VFD, HMI, MCC and RLC panel design, motor control, industrial troubleshooting',
+  },
+  knowsAbout: [
+    'PLC programming', 'Siemens S7-1200', 'TIA Portal', 'Delta PLC', 'VFD', 'HMI',
+    'control panel design', 'motor control', 'industrial automation', 'solar PV',
+  ],
   sameAs: [
     'https://www.linkedin.com/in/wkazisan',
     'https://github.com/wkazisan',
@@ -56,7 +79,8 @@ const personJsonLd = {
     <meta property="og:description" content={seo.description} />
     <meta property="og:image" content={seo.image} />
     <meta property="og:url" content={seo.url} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType ?? 'website'} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta property="og:site_name" content={site.title} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -66,6 +90,9 @@ const personJsonLd = {
     <meta name="twitter:image" content={seo.image} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    {jsonLd?.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
 
     <meta name="google-site-verification" content="eZGnAX0HH_e1SBgTWUt6yozZ4EjalAuSntQEHbWjRaA" />
 

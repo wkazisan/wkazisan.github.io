@@ -11,6 +11,10 @@ const featured = defineCollection({
       github: z.string().optional().default(''),
       external: z.string().optional().default(''),
       cta: z.string().optional(),
+      summary: z.string().optional().default(''),
+      description: z.string().optional().default(''),
+      slug: z.string().optional(),
+      order: z.number().optional().default(99),
       tech: z.array(z.string()).default([]),
     }),
 });
@@ -27,6 +31,9 @@ const projects = defineCollection({
     tech: z.array(z.string()).default([]),
     company: z.string().optional().default(''),
     showInProjects: z.boolean().optional().default(true),
+    summary: z.string().optional().default(''),
+    description: z.string().optional().default(''),
+    slug: z.string().optional(),
   }),
 });
 

@@ -1,16 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import { kebabCase } from '../../config';
+import { projectSlug } from '../../config';
 import Icon from '../Icon.astro';
 
 const FEATURED_LIMIT = 3;
 const featured = (await getCollection('featured')).sort(
-  (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+  (a, b) => a.data.order - b.data.order || a.data.date.valueOf() - b.data.date.valueOf(),
 );
-const rendered = await Promise.all(
-  featured.map(async (project) => ({ project, Content: (await render(project)).Content })),
-);
+const rendered = featured.map((project) => ({ project }));
 ---
 
 <section id="projects">
@@ -18,9 +16,9 @@ const rendered = await Promise.all(
 
   <ul class="projects-grid">
     {
-      rendered.map(({ project, Content }, i) => {
-        const { external, title, tech, github, cover, cta } = project.data;
-        const slug = `/projects/${kebabCase(title)}/`;
+      rendered.map(({ project }, i) => {
+        const { external, title, tech, github, cover, cta, summary } = project.data;
+        const slug = `/projects/${projectSlug(project.data)}/`;
         return (
           <li
             class:list={['project', 'reveal', { 'extra-featured': i >= FEATURED_LIMIT }]}
@@ -34,7 +32,7 @@ const rendered = await Promise.all(
                   <a href={slug}>{title}</a>
                 </h3>
                 <div class="project-description">
-                  <Content />
+                  <p>{summary}</p>
                 </div>
                 {tech.length > 0 && (
                   <ul class="project-tech-list">
@@ -67,7 +65,7 @@ const rendered = await Promise.all(
             </div>
             <div class="project-image">
               <a href={slug}>
-                <Image src={cover} alt={title} class="img" width={700} format="webp" />
+                <Image src={cover} alt={`${title} — project by Waiz Kuruni Ahmed Zisan, Diploma Electrical Engineer`} class="img" width={700} format="webp" />
               </a>
             </div>
           </li>

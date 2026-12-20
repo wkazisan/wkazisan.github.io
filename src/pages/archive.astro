@@ -2,14 +2,25 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import { kebabCase } from '../config';
+import { projectSlug } from '../config';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 ---
 
-<Layout title="Archive">
+<Layout
+  title="Project Archive — PLC & Automation Projects"
+  description="Archive of PLC, VFD, HMI and industrial automation projects by Waiz Kuruni Ahmed Zisan, Diploma Electrical Engineer from Bangladesh."
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wkazisan.pro.bd/' },
+      { '@type': 'ListItem', position: 2, name: 'Archive', item: 'https://wkazisan.pro.bd/archive/' },
+    ],
+  }]}
+>
   <main>
     <header class="reveal">
       <h1 class="big-heading">Archive</h1>
@@ -33,7 +44,7 @@ const projects = (await getCollection('projects')).sort(
               <tr class="reveal" style={`--reveal-delay:${200 + i * 10}ms`}>
                 <td class="overline year">{data.date.getFullYear()}</td>
                 <td class="title">
-                  <a href={`/projects/${kebabCase(data.title)}/`}>{data.title}</a>
+                  <a href={`/projects/${projectSlug(data)}/`}>{data.title}</a>
                 </td>
                 <td class="company hide-on-mobile">
                   {data.company ? <span>{data.company}</span> : <span>—</span>}

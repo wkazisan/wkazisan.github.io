@@ -1,15 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
-import { kebabCase } from '../../config';
+import { getCollection } from 'astro:content';
+import { projectSlug } from '../../config';
 import Icon from '../Icon.astro';
 
 const GRID_LIMIT = 3;
 const projects = (await getCollection('projects'))
   .filter((p) => p.data.showInProjects !== false)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const rendered = await Promise.all(
-  projects.map(async (project) => ({ project, Content: (await render(project)).Content })),
-);
+const rendered = projects.map((project) => ({ project }));
 ---
 
 <section class="projects-section">
@@ -19,9 +17,9 @@ const rendered = await Promise.all(
 
   <ul class="projects-grid" id="projects-grid">
     {
-      rendered.map(({ project, Content }, i) => {
-        const { github, external, title, tech } = project.data;
-        const slug = `/projects/${kebabCase(title)}/`;
+      rendered.map(({ project }, i) => {
+        const { github, external, title, tech, summary } = project.data;
+        const slug = `/projects/${projectSlug(project.data)}/`;
         return (
           <li
             class:list={['project', 'reveal', { 'extra-project': i >= GRID_LIMIT }]}
@@ -59,7 +57,7 @@ const rendered = await Promise.all(
                 </h3>
 
                 <div class="project-description">
-                  <Content />
+                  <p>{summary}</p>
                 </div>
               </header>
 

@@ -1,8 +1,8 @@
 ---
 const items = [
-  { html: '<h1>Hi, my name is</h1>' },
-  { html: '<h2 class="big-heading">Waiz Kuruni Ahmed Zisan.</h2>' },
-  { html: '<h3>I automate and maintain industrial systems.</h3>' },
+  { html: '<p class="hero-overline">Hi, my name is</p>' },
+  { html: '<h1 class="big-heading">Waiz Kuruni Ahmed Zisan.</h1>' },
+  { html: '<h2 class="hero-tagline">I automate and maintain industrial systems.</h2>' },
   {
     html: '<a class="email-link big-btn" href="/resume.pdf" target="_blank" rel="noreferrer">Check out my resume!</a>',
   },
@@ -46,12 +46,12 @@ const items = [
     .hero { flex-direction: column; align-items: flex-start; padding-top: 130px; }
     .hero-image { display: none; }
   }
-  .hero :global(h1) {
+  .hero :global(.hero-overline) {
     margin: 0 0 30px 4px; color: var(--green); font-family: var(--font-mono);
     font-size: clamp(var(--fz-sm), 5vw, var(--fz-md)); font-weight: 400;
   }
-  @media (max-width: 480px) { .hero :global(h1) { margin: 0 0 20px 2px; } }
-  .hero :global(h3) {
+  @media (max-width: 480px) { .hero :global(.hero-overline) { margin: 0 0 20px 2px; } }
+  .hero :global(.hero-tagline) {
     margin-top: 10px; color: var(--slate); line-height: 1.1;
     font-size: clamp(24px, 4vw, 40px);
   }
