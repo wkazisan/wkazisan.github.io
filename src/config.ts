@@ -24,7 +24,7 @@ export const navLinks: NavLink[] = [
 export const site = {
   title: 'Waiz Kuruni Ahmed Zisan — Diploma Electrical Engineer, Bangladesh',
   description:
-    'Waiz Kuruni Ahmed Zisan — Diploma Electrical Engineer from Bangladesh (Mymensingh Polytechnic Institute). PLC programmer: VFD, HMI, motor control, panel design.',
+    'Waiz Kuruni Ahmed Zisan (ওয়াইজ কুরুনি আহম্মেদ জিসান, wkazisan) — Diploma Electrical Engineer from Bangladesh. PLC programmer: VFD, HMI, motor control, panel design.',
   url: 'https://wkazisan.pro.bd',
   image: '/og.png',
   twitterUsername: '@wkazisan',

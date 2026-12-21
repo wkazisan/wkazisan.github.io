@@ -30,7 +30,14 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Waiz Kuruni Ahmed Zisan',
-  alternateName: 'Zisan',
+  alternateName: [
+    'wkazisan',
+    'Zisan',
+    'ওয়াইজ কুরুনি আহম্মেদ জিসান',
+    'আহম্মেদ জিসান',
+    'ওয়াইজ কুরুনি',
+    'ইঞ্জিনিয়ার জিসান',
+  ],
   jobTitle: 'Diploma Electrical Engineer',
   description:
     'Diploma Electrical Engineer from Bangladesh — Diploma in Electrical Technology, Mymensingh Polytechnic Institute; BSc EEE ongoing at Uttara University. PLC programmer specialising in industrial automation, VFD, HMI, motor control and control panel design.',
@@ -73,6 +80,8 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
+    <meta name="author" content="Waiz Kuruni Ahmed Zisan (wkazisan, ওয়াইজ কুরুনি আহম্মেদ জিসান)" />
+    <meta name="keywords" content="wkazisan, Waiz Kuruni Ahmed Zisan, ওয়াইজ কুরুনি আহম্মেদ জিসান, আহম্মেদ জিসান, ওয়াইজ কুরুনি, ইঞ্জিনিয়ার জিসান, Diploma Electrical Engineer Bangladesh, PLC programmer" />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={seo.url} />}
     <meta name="image" content={seo.image} />
 
