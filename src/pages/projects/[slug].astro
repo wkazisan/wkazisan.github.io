@@ -160,7 +160,7 @@ const dateLabel = date.toLocaleDateString('en-US', {
     {
       cover && (
         <div class="cover">
-          <Image src={cover} alt={coverAlt} class="img" width={1000} format="webp" />
+          <Image src={cover} alt={coverAlt} class="img" width={1000} widths={[600, 1000]} sizes="(max-width: 768px) 100vw, 900px" quality={75} format="webp" loading="lazy" decoding="async" />
         </div>
       )
     }

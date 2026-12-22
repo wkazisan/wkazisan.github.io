@@ -7,4 +7,6 @@ export default defineConfig({
   site: 'https://wkazisan.pro.bd',
   trailingSlash: 'always',
   integrations: [sitemap()],
+  compressHTML: true,
+  build: { inlineStylesheets: 'auto' },
 });

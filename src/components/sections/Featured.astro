@@ -65,7 +65,7 @@ const rendered = featured.map((project) => ({ project }));
             </div>
             <div class="project-image">
               <a href={slug}>
-                <Image src={cover} alt={`${title} — project by Waiz Kuruni Ahmed Zisan, Diploma Electrical Engineer`} class="img" width={700} format="webp" />
+                <Image src={cover} alt={`${title} — project by Waiz Kuruni Ahmed Zisan, Diploma Electrical Engineer`} class="img" width={700} widths={[400, 700]} sizes="(max-width: 768px) 100vw, 580px" quality={72} format="webp" loading="lazy" decoding="async" />
               </a>
             </div>
           </li>
