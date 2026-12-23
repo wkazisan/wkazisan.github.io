@@ -29,8 +29,11 @@ const seo = {
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': 'https://wkazisan.pro.bd/#person',
   name: 'Waiz Kuruni Ahmed Zisan',
   alternateName: [
+    'Ahmed Zisan',
+    'Engineer Zisan',
     'wkazisan',
     'Zisan',
     'ওয়াইজ কুরুনি আহম্মেদ জিসান',
@@ -69,7 +72,20 @@ const personJsonLd = {
     'https://github.com/wkazisan',
     'https://www.facebook.com/feo.y.hermoso',
     'https://wattwise.asf.sale',
+    'https://wkazisan.ami.bd',
   ],
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://wkazisan.pro.bd/#website',
+  name: 'Waiz Kuruni Ahmed Zisan — Diploma Electrical Engineer',
+  alternateName: ['Ahmed Zisan', 'Engineer Zisan', 'wkazisan'],
+  url: 'https://wkazisan.pro.bd',
+  inLanguage: ['en', 'bn'],
+  author: { '@id': 'https://wkazisan.pro.bd/#person' },
+  publisher: { '@id': 'https://wkazisan.pro.bd/#person' },
 };
 ---
 
@@ -78,6 +94,23 @@ const personJsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Auto day/night: remembered choice wins; auto follows device
+      // (prefers-color-scheme), falling back to local time. Runs before
+      // paint so there is no flash.
+      (function () {
+        var pref = 'auto';
+        try { pref = localStorage.getItem('wkazisan-theme') || 'auto'; } catch (e) {}
+        if (['auto', 'light', 'dark'].indexOf(pref) < 0) pref = 'auto';
+        var dark;
+        if (pref === 'dark') dark = true;
+        else if (pref === 'light') dark = false;
+        else if (window.matchMedia) dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        else { var h = new Date().getHours(); dark = h >= 18 || h < 6; }
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme-pref', pref);
+      })();
+    </script>
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <meta name="author" content="Waiz Kuruni Ahmed Zisan (wkazisan, ওয়াইজ কুরুনি আহম্মেদ জিসান)" />
@@ -100,6 +133,7 @@ const personJsonLd = {
     <meta name="twitter:image" content={seo.image} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
     {jsonLd?.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}

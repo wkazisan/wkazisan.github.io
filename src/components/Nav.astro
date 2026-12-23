@@ -29,6 +29,9 @@ const fadeDown = isHome ? 'fadedown-item' : '';
           ))
         }
       </ol>
+      <button id="theme-toggle" type="button" aria-label="Theme: auto. Activate to change." title="Theme: auto">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
       <div class={fadeDown} style={isHome ? `--d:${navLinks.length * 100}ms` : undefined}>
         <a class="resume-button small-btn" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
       </div>
@@ -50,6 +53,7 @@ const fadeDown = isHome ? 'fadedown-item' : '';
                 ))
               }
             </ol>
+            <button id="theme-toggle-mobile" type="button" class="resume-link big-btn" aria-label="Theme: auto. Activate to change.">Theme: auto</button>
             <a href="/resume.pdf" class="resume-link big-btn">Resume</a>
           </nav>
         </aside>
@@ -62,7 +66,7 @@ const fadeDown = isHome ? 'fadedown-item' : '';
   header {
     display: flex; justify-content: space-between; align-items: center;
     position: fixed; top: 0; z-index: 11; padding: 0px 50px; width: 100%;
-    height: var(--nav-height); background-color: rgba(10, 25, 47, 0.85);
+    height: var(--nav-height); background-color: var(--nav-bg);
     filter: none !important; pointer-events: auto !important; user-select: auto !important;
     backdrop-filter: blur(10px); transition: var(--transition);
   }
@@ -71,7 +75,7 @@ const fadeDown = isHome ? 'fadedown-item' : '';
   @media (prefers-reduced-motion: no-preference) {
     header.scroll-up {
       height: var(--nav-scroll-height); transform: translateY(0px);
-      background-color: rgba(10, 25, 47, 0.85);
+      background-color: var(--nav-bg);
       box-shadow: 0 10px 30px -10px var(--navy-shadow);
     }
     header.scroll-down {
@@ -182,6 +186,12 @@ const fadeDown = isHome ? 'fadedown-item' : '';
   }
   #sidebar ol a:hover, #sidebar ol a:focus-visible { color: var(--green); outline: 0; }
   #sidebar .resume-link { padding: 18px 50px; margin: 10% auto 0; width: max-content; }
+
+  #theme-toggle { margin-left: 15px; padding: 8px 10px; border: 1px solid var(--green); border-radius: var(--border-radius); background: transparent; color: var(--green); font-family: var(--font-mono); font-size: var(--fz-xs); cursor: pointer; }
+  #theme-toggle:hover, #theme-toggle:focus-visible { background: var(--green-tint); }
+  #theme-toggle .theme-icon:before { content: '◐ auto'; }
+  :root[data-theme-pref='light'] #theme-toggle .theme-icon:before { content: '☀ light'; }
+  :root[data-theme-pref='dark'] #theme-toggle .theme-icon:before { content: '☾ dark'; }
 </style>
 
 <script>
@@ -245,4 +255,35 @@ const fadeDown = isHome ? 'fadedown-item' : '';
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768) setMenu(false);
   });
+
+  // Theme toggle: auto -> light -> dark, remembered
+  const applyThemePref = (pref: string): void => {
+    let dark: boolean;
+    if (pref === 'dark') dark = true;
+    else if (pref === 'light') dark = false;
+    else if (window.matchMedia) dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    else { const h = new Date().getHours(); dark = h >= 18 || h < 6; }
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme-pref', pref);
+    try { localStorage.setItem('wkazisan-theme', pref); } catch (e) {}
+    document.querySelectorAll('#theme-toggle, #theme-toggle-mobile').forEach((b) => {
+      b.setAttribute('aria-label', `Theme: ${pref}. Activate to change.`);
+      b.setAttribute('title', `Theme: ${pref}`);
+      if (b.id === 'theme-toggle-mobile') b.textContent = `Theme: ${pref}`;
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0a192f' : '#f4f7fb');
+  };
+  const cycleTheme = (): void => {
+    const cur = document.documentElement.getAttribute('data-theme-pref') || 'auto';
+    applyThemePref(cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto');
+  };
+  document.getElementById('theme-toggle')?.addEventListener('click', cycleTheme);
+  document.getElementById('theme-toggle-mobile')?.addEventListener('click', cycleTheme);
+  applyThemePref(document.documentElement.getAttribute('data-theme-pref') || 'auto');
+  if (window.matchMedia) {
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (document.documentElement.getAttribute('data-theme-pref') === 'auto') applyThemePref('auto');
+    });
+  }
 </script>

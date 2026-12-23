@@ -1,0 +1,13 @@
+# Waiz Kuruni Ahmed Zisan
+
+> Waiz Kuruni Ahmed Zisan (Ahmed Zisan, Engineer Zisan, ইঞ্জিনিয়ার জিসান, আহম্মেদ জিসান, wkazisan) is a Diploma Electrical Engineer from Bangladesh — Diploma in Electrical Technology, Mymensingh Polytechnic Institute; BSc EEE ongoing at Uttara University. He works with industrial automation: Siemens S7-1200 PLC, TIA Portal, VFD, HMI, motor control and RLC/MCC control panel design.
+
+## Sites
+- [Portfolio](https://wkazisan.pro.bd): CV, projects and experience of Waiz Kuruni Ahmed Zisan
+- [Blog](https://wkazisan.ami.bd): Ahmed Zisan's blog — automation notes, poetry and personal writing
+- [WattWise](https://wattwise.asf.sale): free Bangladesh electrical calculators built by Ahmed Zisan
+
+## Profiles
+- [GitHub](https://github.com/wkazisan)
+- [LinkedIn](https://www.linkedin.com/in/wkazisan)
+- [Facebook](https://www.facebook.com/feo.y.hermoso)
