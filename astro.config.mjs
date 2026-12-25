@@ -9,4 +9,10 @@ export default defineConfig({
   integrations: [sitemap()],
   compressHTML: true,
   build: { inlineStylesheets: 'auto' },
+  redirects: {
+    '/pensieve': '/archive/',
+    '/pensieve/': '/archive/',
+    '/blog': 'https://wkazisan.ami.bd/',
+    '/blog/': 'https://wkazisan.ami.bd/',
+  },
 });
