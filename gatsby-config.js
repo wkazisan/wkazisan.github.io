@@ -104,7 +104,7 @@ module.exports = {
     {
       resolve: `gatsby-plugin-google-gtag`,
       options: {
-        trackingIds: ['G-P0GX2ZYLTN'],
+        trackingIds: ['G-43ZD55BPRN'],
         pluginConfig: {
           head: true,
         },
